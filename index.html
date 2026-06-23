@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Dihora</title>
+  <meta name="description" content="Aman Dihora — I build things & solve problems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <canvas class="cursor-trail" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero reveal">
+      <h1>Hi, I'm Aman.</h1>
+      <p class="tagline">I build things &amp; solve problems.</p>
+      <nav class="links" aria-label="Social links">
+        <a href="https://github.com/aman462006" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aman-dihora-a46196410/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Aman_Dihora_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <span class="email-wrap">
+          <a class="email-link" href="mailto:amandihora4456@gmail.com">Email</a>
+          <span class="email-pop">
+            <span class="email-addr">amandihora4456@gmail.com</span>
+            <button id="email-copy" class="email-copy" type="button" title="Copy email">Copy</button>
+          </span>
+        </span>
+      </nav>
+    </header>
+
+    <!-- Work -->
+    <section class="block reveal">
+      <h2>Work</h2>
+
+      <a class="work" href="https://github.com/aman462006/surat-transit-optimiser" target="_blank" rel="noopener">
+        <div class="work-head">
+          <h3>TransitOptima — Surat Smart Transport Optimizer</h3>
+          <span class="work-arrow">↗</span>
+        </div>
+        <p class="work-sub">Full-stack urban mobility platform</p>
+        <ul>
+          <li>Compares BRTS, auto-rickshaw and private-car journeys across travel time, cost, CO<sub>2</sub> emissions and personal PM2.5 exposure.</li>
+          <li>Hybrid air-quality engine fusing CPCB sensors, WAQI stations and Copernicus CAMS data with source-aware fallback logic.</li>
+          <li>Graph-based route planning (A* + BFS) for exposure-aware routing, plus traffic-aware ETAs via TomTom APIs.</li>
+        </ul>
+        <div class="tags"><span>React</span><span>FastAPI</span><span>Python</span><span>OpenStreetMap</span><span>OSRM</span><span>TomTom API</span></div>
+      </a>
+
+      <a class="work" href="https://github.com/aman462006/expense-tracker" target="_blank" rel="noopener">
+        <div class="work-head">
+          <h3>Expense Tracker</h3>
+          <span class="work-arrow">↗</span>
+        </div>
+        <p class="work-sub">Command-line expense management</p>
+        <ul>
+          <li>CLI expense manager with JSON-based persistent storage, categorization, editing and summaries.</li>
+          <li>Category-wise spending analysis with robust date/amount validation and automated reporting.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>JSON</span></div>
+      </a>
+
+      <a class="work" href="https://github.com/aman462006/task-manager" target="_blank" rel="noopener">
+        <div class="work-head">
+          <h3>Task Management System</h3>
+          <span class="work-arrow">↗</span>
+        </div>
+        <p class="work-sub">Deadline-aware task tracker</p>
+        <ul>
+          <li>Creation, editing, completion tracking and deadline management with deadline-based sorting and filtering.</li>
+          <li>Persistent JSON storage and a modular, maintainable Python architecture.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>JSON</span></div>
+      </a>
+
+      <a class="work" href="https://github.com/aman462006/DATA-ENTRY-FORM" target="_blank" rel="noopener">
+        <div class="work-head">
+          <h3>Student Result &amp; Report Card System</h3>
+          <span class="work-arrow">↗</span>
+        </div>
+        <p class="work-sub">Automated grading &amp; report generation</p>
+        <ul>
+          <li>Desktop app for student records with automated grade computation and validation checks.</li>
+          <li>OpenPyXL + DocxTemplate for Excel storage and automated report-card generation.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Tkinter</span><span>OpenPyXL</span><span>DocxTemplate</span></div>
+      </a>
+
+      <a class="work" href="https://github.com/aman462006/MATH-TABLE" target="_blank" rel="noopener">
+        <div class="work-head">
+          <h3>MathTable — Arithmetic Practice &amp; Tracking</h3>
+          <span class="work-arrow">↗</span>
+        </div>
+        <p class="work-sub">Practice with performance analytics</p>
+        <ul>
+          <li>Randomized arithmetic problems across difficulty levels with answer validation and accuracy tracking.</li>
+          <li>Tkinter GUI with structured performance reporting for learning progress.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Tkinter</span><span>OpenPyXL</span></div>
+      </a>
+    </section>
+
+    <!-- Beyond -->
+    <section class="block reveal">
+      <h2>On the Field</h2>
+      <ul class="beyond">
+        <li><strong>Captain, Handball Team — BITS Pilani.</strong> Led and represented the institute team, coordinating practice sessions and inter-team fixtures.</li>
+        <li>Represented school at District-Level Football competitions.</li>
+        <li>Represented the Senior Secondary School team in Basketball competitions.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

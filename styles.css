@@ -1,0 +1,257 @@
+:root {
+  --bg: #fbfbfa;
+  --text: #15151a;
+  --muted: #5f5f68;
+  --faint: #9a9aa2;
+  --accent: #2563eb;
+  --border: #e6e6e3;
+  --card: #ffffff;
+  --card-hover: #f5f6ff;
+  --tag-bg: #f2f2ef;
+  --max: 680px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Cursor: faded black trailing line */
+.cursor-trail {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 16vh 24px 12vh;
+}
+
+/* Hero */
+.hero { margin-bottom: 76px; }
+.hero h1 {
+  font-size: clamp(2.6rem, 8vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+.tagline {
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  color: var(--muted);
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+/* Links row */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 28px;
+}
+.links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  position: relative;
+  transition: color 0.18s ease;
+}
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -3px;
+  width: 100%; height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.links a:hover { color: var(--text); }
+.links a:hover::after { transform: scaleX(1); }
+
+/* Email popover (shows on hover) */
+.email-wrap { position: relative; display: inline-flex; }
+.email-pop {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 8px 8px 8px 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50;
+}
+/* invisible bridge so moving up to the popover keeps it open */
+.email-pop::before {
+  content: "";
+  position: absolute;
+  top: 100%; left: 0;
+  width: 100%; height: 14px;
+}
+.email-wrap:hover .email-pop,
+.email-pop:hover {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.email-pop::after {
+  content: "";
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--card);
+}
+.email-addr {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+.email-copy {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--accent);
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.email-copy:hover { background: var(--card-hover); }
+
+/* Section blocks */
+.block { margin-bottom: 70px; }
+.block > h2 {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 26px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Work card (clickable) */
+.work {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 22px 20px;
+  margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.work:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--card-hover);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.1);
+}
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.work-head h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.work-arrow {
+  color: var(--faint);
+  font-size: 1.1rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.work:hover .work-arrow { color: var(--accent); transform: translate(3px, -3px); }
+.work-sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+.work ul { margin: 14px 0 0; padding-left: 0; list-style: none; }
+.work ul li {
+  position: relative;
+  padding-left: 18px;
+  color: #3c3c44;
+  font-size: 0.94rem;
+  margin-bottom: 7px;
+}
+.work ul li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tags span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  color: var(--muted);
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+/* Beyond */
+.beyond { list-style: none; }
+.beyond li {
+  position: relative;
+  padding-left: 18px;
+  color: #3c3c44;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+.beyond li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+.beyond strong { color: var(--text); font-weight: 600; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  margin-top: 8px;
+}
+.copyright { color: var(--faint); font-size: 0.82rem; font-family: "JetBrains Mono", monospace; }
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Hide custom cursor on touch / small screens */
+@media (hover: none), (max-width: 640px) {
+  .cursor-trail { display: none; }
+}
+
+@media (max-width: 520px) {
+  main { padding-top: 11vh; }
+  .work-head { flex-direction: row; }
+}
